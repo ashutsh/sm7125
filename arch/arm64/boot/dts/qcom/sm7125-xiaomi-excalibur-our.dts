@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (C) 2025 Vitalii Skorkin <nikroksm@mail.ru>
+ */
+
+/dts-v1/;
+
+#include "sm7125-xiaomi-excalibur.dtsi"
+
+/ {
+//	model = "wcd937x Audio Codec AB IDP EXCALIBUR";
+//        compatible = "qcom,cust-atoll";
+//        qcom,msm-name = "ATOLL-AB";
+ //       qcom,msm-id = <0x1bb 0>;
+ //       interrupt-parent = <0x01>;
+ //       qcom,pmic-name = "PM6150";
+//        qcom,board-id = <0x40022 0x01>;
+
+
+	model = "Xiaomi Redmi Note 9 Pro Max";
+};
+
+
+&panel { compatible = "tianma,nt36675"; };
+&touchscreen {
+        compatible = "novatek,nt36xxx-spi";
+        firmware-name = "novatek_ts_tianma_fw.bin";
+};
+
+
