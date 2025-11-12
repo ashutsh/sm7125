@@ -12,7 +12,7 @@
 //	model = "wcd937x Audio Codec AB IDP EXCALIBUR";
 //        compatible = "qcom,cust-atoll";
         qcom,msm-name = "ATOLL-AB";
-        qcom,msm-id = <0x1bb 0x00>;
+        qcom,msm-id = <0x1bb 0x00>; // What's the source for this value?
         interrupt-parent = <0x01>;
         qcom,pmic-name = "PM6150";
 
@@ -32,6 +32,30 @@
 		regulator-enable-ramp-delay = <100>;
 		enable-active-high;
 		gpio = <&pm6150l_gpios 8 0>;
+		vin-supply = <&vreg_bob>;
+	};
+
+	wide_advdd2_1p8: regulator-wide-advdd2-1p8 {  //AVDD2 1.8V
+		compatible = "regulator-fixed";
+		reg = <0x01 0x00>;
+		regulator-name = "ultra_avdd2_1p8";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		regulator-enable-ramp-delay = <100>;
+		enable-active-high;
+		gpio = <&pm6150l_gpios 12 0>;
+		vin-supply = <&vreg_bob>;
+	};
+
+	wide_dvdd2_1p8: regulator-wide-advdd2-1p8 {  //DVDD2 1.05V
+		compatible = "regulator-fixed";
+		reg = <0x03 0x00>;
+		regulator-name = "ultra_dvdd_2p8";
+		regulator-min-microvolt = <1050000>;
+		regulator-max-microvolt = <1050000>;
+		regulator-enable-ramp-delay = <100>;
+		enable-active-high;
+		gpio = <&tlmm 42 0>;
 		vin-supply = <&vreg_bob>;
 	};
 
@@ -70,7 +94,7 @@
 		vin-supply = <&vreg_bob>;
 	};
 
-	wide_dvdd_1p2: regulator-wide-dvdd1-1p2 {
+	wide_dvdd_1p2: regulator-wide-dvdd1-1p2 { //DVDD 1.2V
 		compatible = "regulator-fixed";
 		reg = <0x02 0x00>;
 		regulator-name = "wide_dvdd_1p2";
